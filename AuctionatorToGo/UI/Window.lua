@@ -330,6 +330,9 @@ local function buildDivider(f)
   local button = W.Button(f.body, "<", function() Window.SetCollapsed(not Window.IsCollapsed()) end,
     { width = 16, height = 44, plainText = true })
   f.collapseButton = button
+  -- Give the narrow arrow a 32 x 56 click target above the draggable divider.
+  button:SetHitRectInsets(-8, -8, -6, -6)
+  button:SetFrameLevel(splitter:GetFrameLevel() + 1)
   button:SetPoint("TOP", splitter, "TOP", 0, -8)
   button:HookScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
