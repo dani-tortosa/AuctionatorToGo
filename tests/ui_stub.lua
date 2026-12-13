@@ -185,7 +185,7 @@ function M.GetParent(self) return self.__parent end
 function M.GetName(self) return self.__name end
 function M.GetObjectType(self) return self.__kind end
 function M.GetChildren(self) return unpack(self.__children) end
-function M.GetRegions(self) return unpack(self.__regions) end
+function M.GetRegions(self) return (table.unpack or unpack)(self.__regions) end
 function M.GetFrameLevel(self) return self.__level end
 function M.SetTexture(self, path) self.__texture = path end
 function M.GetTexture(self) return self.__texture end
@@ -314,7 +314,8 @@ function M.NumLines() return 0 end
 function M.SetText_(self) end
 
 -- line objects
-function M.GetStartPoint() return nil end
+function M.SetStartPoint(self, edge, relative, x, y) self.__start = { edge, relative, x, y } end
+function M.GetStartPoint(self) if self.__start then return (table.unpack or unpack)(self.__start) end end
 
 -- ---------------------------------------------------------------------------
 -- Events

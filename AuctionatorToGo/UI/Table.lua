@@ -75,7 +75,7 @@ function Table.New(parent, opts)
     for i, col in ipairs(self.columns) do
       shown[i] = not col.minWidth or width >= col.minWidth
       if shown[i] then
-        fixed = fixed + (col.width or 0)
+        if col.width then fixed = fixed + math.max(col.width, self.headers[i].minimum) end
         flex = flex + (col.flex or 0)
       end
     end
@@ -84,6 +84,7 @@ function Table.New(parent, opts)
     for i, col in ipairs(self.columns) do
       if shown[i] then
         local w = col.width or (flex > 0 and remaining * (col.flex or 0) / flex or 0)
+        w = math.max(w, self.headers[i].minimum)
         self.colX[i], self.colW[i] = x, w
         self.headers[i]:Show()
         layoutCell(self.headers[i], header, x, w)
@@ -112,7 +113,8 @@ function Table.New(parent, opts)
     h:RegisterForClicks("LeftButtonUp")
     h.label = Theme.Text(h, "goldSmall", col.align)
     h.label:SetPoint("LEFT", h, "LEFT", 4, 0)
-    h.label:SetPoint("RIGHT", h, "RIGHT", -4, 0)
+    h.minimum = col.sortable and W.HeaderWidth(h, col.title, true) or 0
+    h.label:SetPoint("RIGHT", h, "RIGHT", col.sortable and -W.ARROW_SPACE or -4, 0)
     h.label:SetText(col.title)
     h.arrow = W.SortArrow(h)
     h:SetScript("OnClick", function()

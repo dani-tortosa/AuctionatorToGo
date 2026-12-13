@@ -288,6 +288,20 @@ local function makeTable(A, env, w, onSort)
   return tbl, parent
 end
 
+test("sortable headers reserve the right edge in both directions", function()
+  local A, env = boot()
+  local tbl = makeTable(A, env, 500)
+  for i = 1, 2 do
+    local h = tbl.headers[i]
+    for _, asc in ipairs({ true, false }) do
+      tbl:SetSort(tbl.columns[i].key, asc)
+      H.truthy(h.arrow.visible)
+      H.truthy(h:GetRight() - h.label:GetRight() >= 18)
+      H.truthy(h.label:GetWidth() >= h.label:GetStringWidth())
+    end
+  end
+end)
+
 test("Table splits width between fixed and flexible columns and follows resizes", function()
   local A, env = boot()
   local tbl, parent = makeTable(A, env, 500)

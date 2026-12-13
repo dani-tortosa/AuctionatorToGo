@@ -440,7 +440,7 @@ local function placeColumns(row, cols, targets)
   for i = #cols, 2, -1 do
     local target = targets[i - 1]
     target:ClearAllPoints()
-    target:SetWidth(cols[i].width)
+    target:SetWidth(math.max(cols[i].width, W.HeaderWidth(row, cols[i].title, true) - 2))
     if previous then
       target:SetPoint("RIGHT", previous, "LEFT", 0, 0)
     else
@@ -484,8 +484,8 @@ local function updateRow(row, line)
       local c = b.active and C.gold or C.text
       b.label:ClearAllPoints()
       b.label:SetJustifyH(col.align)
-      b.label:SetPoint("LEFT", b, "LEFT", i == 1 and (NAME_X - 6) or 4, 0)
-      b.label:SetPoint("RIGHT", b, "RIGHT", -4, 0)
+      b.label:SetPoint("LEFT", b, "LEFT", i == 1 and (NAME_X - 6) or 2, 0)
+      b.label:SetPoint("RIGHT", b, "RIGHT", -W.ARROW_SPACE, 0)
       b.label:SetText(col.title)
       b.label:SetTextColor(c[1], c[2], c[3], 1)
       if b.active then b.arrow:Show(col.align, ascending) else b.arrow:Hide() end

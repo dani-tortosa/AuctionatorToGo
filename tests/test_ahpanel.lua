@@ -1077,6 +1077,19 @@ test("the lock is clear of every control and every number in the panel, at any s
   clear("large")
 end)
 
+test("My Activity keeps Total clear of the scrollbar at minimum panel width", function()
+  local s = setup()
+  detach(s)
+  s.open()
+  s.click(12359)
+  s.view().tabs:Select("activity")
+  resizeTo(s, s.A.UI.AHPanel.MIN_W, s.A.UI.AHPanel.MIN_H)
+  local tbl = s.view().activity.table
+  local last = #tbl.columns
+  H.eq(tbl.columns[last].key, "total")
+  H.truthy(tbl.colX[last] + tbl.colW[last] <= tbl.frame:GetWidth() - s.A.UI.VirtualList.BAR)
+end)
+
 test("clicking the lock unlocks the panel, and clicking it again locks it to the Auction House", function()
   local s = setup()
   s.open()

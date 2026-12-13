@@ -147,8 +147,21 @@ end
 
 -- ---------------------------------------------------------------------------
 -- Sort arrow: a small chevron on a column header showing the sort direction (points up when
--- ascending). It sits on the side opposite the header text so the two never collide.
+-- ascending). Leave a gutter for the chevron even when another header is active.
 -- ---------------------------------------------------------------------------
+W.ARROW_SPACE = 18
+local widths, measure = {}, nil
+function W.HeaderWidth(parent, title, sortable)
+  title = title or ""
+  if not widths[title] then
+    measure = measure or Theme.Text(parent, "goldSmall", "LEFT")
+    measure:SetText(title)
+    widths[title] = math.ceil(measure:GetStringWidth())
+    measure:Hide()
+  end
+  return widths[title] + 4 + (sortable and W.ARROW_SPACE or 4)
+end
+
 function W.SortArrow(button)
   local arrow = {}
   local a = button:CreateLine(nil, "OVERLAY")
@@ -163,13 +176,11 @@ function W.SortArrow(button)
     a:Hide()
     b:Hide()
   end
-  -- align is the header text's justification ("LEFT", "RIGHT" or "CENTER").
-  function arrow:Show(align, ascending)
-    local nearRight = align ~= "RIGHT"
-    local x = nearRight and -14 or 14
+  function arrow:Show(_, ascending)
+    local x = -9
     local up, down = 2, -2
     local y1, y2 = ascending and down or up, ascending and up or down
-    local edge = nearRight and "RIGHT" or "LEFT"
+    local edge = "RIGHT"
     a:SetStartPoint(edge, button, x - 4, y1)
     a:SetEndPoint(edge, button, x, y2)
     b:SetStartPoint(edge, button, x, y2)

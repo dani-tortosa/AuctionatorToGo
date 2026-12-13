@@ -376,6 +376,29 @@ test("the star says what a click will do", function()
   H.truthy(lines[2]:find("stop watching", 1, true), lines[2])
 end)
 
+test("every search header keeps both arrow directions to the right of its title", function()
+  local A, env = Boot.boot()
+  local tbl = Boot.search(A, env).resultsTable
+  for i, col in ipairs(tbl.columns) do
+    local h = tbl.headers[i]
+    for _, asc in ipairs({ true, false }) do
+      tbl:SetSort(col.key, asc)
+      local lines = 0
+      for _, region in ipairs({ h:GetRegions() }) do
+        if region:GetObjectType() == "Line" and region:IsShown() then
+          lines = lines + 1
+          local edge, parent, x, y = region:GetStartPoint()
+          H.eq(edge, "RIGHT", col.title)
+          H.truthy(parent == h and x < 0 and h:GetRight() + x > h.label:GetRight(), col.title)
+          H.eq(y > 0, (lines == 2) == asc, col.title)
+        end
+      end
+      H.eq(lines, 2, col.title)
+      H.truthy(h.label:GetWidth() >= h.label:GetStringWidth(), col.title)
+    end
+  end
+end)
+
 test("the item list shows how many were listed at the lowest price and in all, and sorts by both", function()
   local A, env = Boot.boot()
   local win = Boot.search(A, env)
