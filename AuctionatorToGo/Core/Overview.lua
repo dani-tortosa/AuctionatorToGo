@@ -655,7 +655,7 @@ add({
       key = "event", title = "Event", width = 64, align = "LEFT", defaultAsc = true,
       value = function(row) return EVENT_ORDER[row.kind] end,
       text = function(row)
-        local label = (EVENT_NAME[row.kind] or row.kind) .. " " .. Fmt.Count(row.qty or 1)
+        local label = Fmt.Count(row.qty or 1) .. " " .. (EVENT_NAME[row.kind] or row.kind)
         local color = EVENT_COLOR[row.kind]
         if color == false then return colorize(label, "4db8ff") end
         return colorize(label, color and hex(color) or hex("text"))

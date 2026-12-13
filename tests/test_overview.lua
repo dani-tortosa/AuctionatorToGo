@@ -465,6 +465,15 @@ local function addSale(A, spec)
   A.Bus.Fire("LEDGER_UPDATED")
 end
 
+test("recent activity puts the quantity before the event label", function()
+  local A = rich()
+  addSale(A, { kind = "bought", id = 12363, qty = 100, total = 1200000, ago = 100 })
+  addSale(A, { kind = "sold", id = 12359, qty = 20, total = 220000, ago = 200 })
+  local rows = A.Overview.Compact("activity")
+  H.eq(activityText(A, rows[1]).event, "100 Bought")
+  H.eq(activityText(A, rows[2]).event, "20 Sold")
+end)
+
 test("activity shows when as minutes, then a single unit", function()
   local A = rich()
   local cases = {
